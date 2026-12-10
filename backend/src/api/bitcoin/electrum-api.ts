@@ -107,8 +107,9 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
 
       return transactions;
     } catch (e: any) {
-      loadingIndicators.setProgress('address-' + address, 100);
       throw new Error(typeof e === 'string' ? e : e && e.message || e);
+    } finally {
+      loadingIndicators.setProgress('address-' + address, 100);
     }
   }
 
@@ -190,8 +191,9 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
 
       return transactions;
     } catch (e: any) {
-      loadingIndicators.setProgress('address-' + scripthash, 100);
       throw new Error(typeof e === 'string' ? e : e && e.message || e);
+    } finally {
+      loadingIndicators.setProgress('address-' + scripthash, 100);
     }
   }
 
